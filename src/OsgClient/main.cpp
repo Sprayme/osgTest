@@ -1,80 +1,46 @@
+#include <glut.h>
 #include <osg/Geode>
 #include <osgUtil/SmoothingVisitor>
 #include <osgViewer/Viewer>
 #include <osg/ShapeDrawable>
 
+class TeaPot : public osg::Drawable
+{
+public:
+    TeaPot(double size = 1.0)
+        :m_dSize(size)
+    {
+    }
+    ~TeaPot()
+    {
+    
+    }
+
+    virtual osg::BoundingBox computeBoundingBox() const
+    {
+        osg::Vec3 min(-m_dSize, -m_dSize, -m_dSize);
+        osg::Vec3 max(m_dSize, m_dSize, m_dSize);
+        return osg::BoundingBox(min, max);
+    }
+
+    void drawImplementation(osg::RenderInfo& renderinfo) const
+    {
+        glFrontFace(GL_CW);
+        glutWireTeapot(m_dSize);
+        //glutSolidTeapot(m_dSize);
+        glFrontFace(GL_CCW);
+    }
+private:
+    double m_dSize;
+};
+
 int main(int argc, char* argv[])
 {
 
-    osg::ref_ptr<osg::Vec3Array> vertices = new osg::Vec3Array;
-    vertices->push_back(osg::Vec3(0.0f, 0.0f, 1.0f));
-
-    vertices->push_back(osg::Vec3(-0.5f, -0.5f, 0.0f));
-    vertices->push_back(osg::Vec3(0.5f, -0.5f, 0.0f));
-    vertices->push_back(osg::Vec3(0.5f, 0.5f, 0.0f));
-    vertices->push_back(osg::Vec3(-0.5f, 0.5f, 0.0f));
-
-
-    osg::ref_ptr<osg::DrawElementsUInt> indices = new osg::DrawElementsUInt(GL_TRIANGLES, 18);
-    indices->push_back(0);
-    indices->push_back(1);
-    indices->push_back(2);
-
-    indices->push_back(0);
-    indices->push_back(2);
-    indices->push_back(3);
-
-    indices->push_back(0);
-    indices->push_back(3);
-    indices->push_back(4);
-
-    indices->push_back(0);
-    indices->push_back(1);
-    indices->push_back(4);
-
-    indices->push_back(1);
-    indices->push_back(2);
-    indices->push_back(3);
-
-    indices->push_back(1);
-    indices->push_back(3);
-    indices->push_back(4);
-
-    osg::ref_ptr<osg::Geometry> quad = new osg::Geometry;
-    quad->setVertexArray(vertices.get());
-    quad->addPrimitiveSet(indices.get());
-    //osgUtil / SmoothingVisitor
-    osgUtil::SmoothingVisitor::smooth(*quad);
-
-    /*osg::ref_ptr<osg::Vec3Array> vertices = new osg::Vec3Array;
-    vertices->push_back(osg::Vec3(0.0f, 0.0f, 0.0f));
-    vertices->push_back(osg::Vec3(1.0f, 0.0f, 0.0f));
-    vertices->push_back(osg::Vec3(1.0f, 1.0f, 0.0f));
-    vertices->push_back(osg::Vec3(0.0f, 1.0f, 0.0f));
-
-    osg::ref_ptr<osg::Vec3Array> normals = new osg::Vec3Array;
-    normals->push_back(osg::Vec3(0.0f, -1.0f, 0.0f));
-
-    osg::ref_ptr<osg::Vec4Array> colors = new osg::Vec4Array;
-    colors->push_back(osg::Vec4(1.0f, 0.0f, 0.0f, 1.0f));
-    colors->push_back(osg::Vec4(0.0f, 1.0f, 0.0f, 1.0f));
-    colors->push_back(osg::Vec4(0.0f, 0.0f, 1.0f, 1.0f));
-    colors->push_back(osg::Vec4(1.0f, 1.0f, 1.0f, 1.0f));
-
-    osg::ref_ptr<osg::Geometry> quad = new osg::Geometry;
-    quad->setVertexArray(vertices.get());
-
-    quad->setNormalArray(normals.get());
-    quad->setNormalBinding(osg::Geometry::AttributeBinding::BIND_OVERALL);
-
-    quad->setColorArray(colors.get());
-    quad->setColorBinding(osg::Geometry::AttributeBinding::BIND_PER_VERTEX);
-
-    quad->addPrimitiveSet(new osg::DrawArrays(GL_QUADS, 0, 4));
-    */
+    glutInit(&argc, argv);
 
     osg::ref_ptr<osg::Geode> root = new osg::Geode;
-    root->addDrawable(quad.get());
+    root->addDrawable(new TeaPot(2.0));
     osgViewer::Viewer viewer;
     viewer.setSceneData(root.get());
 
