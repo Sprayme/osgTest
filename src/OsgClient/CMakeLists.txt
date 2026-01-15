@@ -2,6 +2,8 @@ set(PRJ_NAME OsgClient)
 
 PROJECT(OsgClient)
 
+set (-DOSG_NOTIFY_LEVEL=DEBUG)
+
 set(third_library "${CMAKE_SOURCE_DIR}/lib")
 set(third_include "${CMAKE_SOURCE_DIR}/include")
 
@@ -19,4 +21,6 @@ add_executable(${PRJ_NAME} ${SRC_FILE})
 target_link_libraries(${PRJ_NAME} ${third_library}/osg/osgd.lib)
 target_link_libraries(${PRJ_NAME} ${third_library}/osg/osgViewerd.lib)
 target_link_libraries(${PRJ_NAME} ${third_library}/osg/osgUtild.lib)
+target_link_libraries(${PRJ_NAME} ${third_library}/osg/osgDBd.lib)
+
 target_link_libraries(${PRJ_NAME} ${third_library}/gl/freeglutd.lib)

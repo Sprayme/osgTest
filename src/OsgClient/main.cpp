@@ -1,46 +1,22 @@
 #include <glut.h>
 #include <osg/Geode>
+#include <osg/Object>
 #include <osgUtil/SmoothingVisitor>
-#include <osgViewer/Viewer>
 #include <osg/ShapeDrawable>
 
-class TeaPot : public osg::Drawable
-{
-public:
-    TeaPot(double size = 1.0)
-        :m_dSize(size)
-    {
-    }
-    ~TeaPot()
-    {
-    
-    }
 
-    virtual osg::BoundingBox computeBoundingBox() const
-    {
-        osg::Vec3 min(-m_dSize, -m_dSize, -m_dSize);
-        osg::Vec3 max(m_dSize, m_dSize, m_dSize);
-        return osg::BoundingBox(min, max);
-    }
-
-    void drawImplementation(osg::RenderInfo& renderinfo) const
-    {
-        glFrontFace(GL_CW);
-        glutWireTeapot(m_dSize);
-        //glutSolidTeapot(m_dSize);
-        glFrontFace(GL_CCW);
-    }
-private:
-    double m_dSize;
-};
-
+#include <osg/Group>
+#include <osgDB/ReadFile>
+#include <osgViewer/Viewer>
 int main(int argc, char* argv[])
 {
+    osg::ref_ptr<osg::Node> model1 = osgDB::readNodeFile("cow.osg");
+    osg::ref_ptr<osg::Node> model2 = osgDB::readNodeFile("D:/osg/osgHub/build_x64/src/OsgClient/Debug/cessna.osg");
 
-    glutInit(&argc, argv);
+    osg::ref_ptr<osg::Group> root = new osg::Group;
+    root->addChild(model1);
+    root->addChild(model2);
 
-    osg::ref_ptr<osg::Geode> root = new osg::Geode;
-    root->addDrawable(new TeaPot(2.0));
     osgViewer::Viewer viewer;
     viewer.setSceneData(root.get());
 
